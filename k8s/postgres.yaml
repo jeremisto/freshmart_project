@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: freshmart-db
+  namespace: freshmart-upgraded
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: freshmart-db
+  template:
+    metadata:
+      labels:
+        app: freshmart-db
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          env:
+            - name: POSTGRES_DB
+              value: freshmart
+            - name: POSTGRES_USER
+              value: freshmart
+            - name: POSTGRES_PASSWORD
+              value: freshmart123
+          ports:
+            - containerPort: 5432
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: freshmart-db
+  namespace: freshmart-upgraded
+spec:
+  selector:
+    app: freshmart-db
+  ports:
+    - port: 5432
+      targetPort: 5432

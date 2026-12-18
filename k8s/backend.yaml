@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: freshmart-backend
+  namespace: freshmart-upgraded
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: freshmart-backend
+  template:
+    metadata:
+      labels:
+        app: freshmart-backend
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/jeremisto/freshmart-backend:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DATABASE_URL
+              value: postgresql+psycopg2://freshmart:freshmart123@freshmart-db:5432/freshmart
+            - name: SECRET_KEY
+              value: "freshmart-development-secret-change-me"
+            - name: SESSION_COOKIE_SECURE
+              value: "false"
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 20
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: freshmart-backend
+  namespace: freshmart-upgraded
+spec:
+  selector:
+    app: freshmart-backend
+  ports:
+    - port: 5000
+      targetPort: 5000

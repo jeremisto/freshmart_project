@@ -1,0 +1,14 @@
+namespace: freshmart-upgraded
+backend:
+  image: ghcr.io/jeremisto/freshmart-backend:latest
+  replicas: 2
+  databaseUrl: postgresql+psycopg2://freshmart:freshmart123@freshmart-db:5432/freshmart
+  secretKey: freshmart-development-secret-change-me
+frontend:
+  image: ghcr.io/jeremisto/freshmart-frontend:latest
+  replicas: 2
+database:
+  image: postgres:16-alpine
+  name: freshmart
+  user: freshmart
+  password: freshmart123

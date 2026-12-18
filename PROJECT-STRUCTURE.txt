@@ -1,0 +1,9 @@
+FreshMart-DevOps-Project/
+  backend/                 Flask REST API, branch-aware data models, DB startup/migration and pytest tests
+  frontend/                Responsive three-branch management UI, HTML, CSS and JavaScript
+  k8s/                     Minikube manifests and deployment instructions
+  helm/freshmart/          Helm chart (v0.2.0)
+  .github/workflows/       GitHub Actions tests, Bandit SAST and GHCR image release
+  docker-compose.yml       Frontend, backend and PostgreSQL multi-container environment
+  Jenkinsfile              Declarative Jenkins build, tests, SAST and deployment pipeline
+  README.md                Setup, API reference and lecturer assignment mapping

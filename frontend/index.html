@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreshMart | Three-Branch Supermarket Management</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="logo">F</span><div><h1>FreshMart</h1><small>Supermarket Management System · Kigali</small></div></div>
+    <div class="auth-tabs"><button type="button" id="showLogin" class="auth-tab active">Login</button><button type="button" id="showSignup" class="auth-tab">Create account</button></div>
+    <form id="loginForm" class="auth-form">
+      <h2>Welcome back</h2><p>Sign in to access the FreshMart dashboard.</p>
+      <label>Email address<input name="email" type="email" placeholder="you@example.com" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">Sign in</button><p id="loginMessage" class="message error"></p>
+    </form>
+    <form id="signupForm" class="auth-form" hidden>
+      <h2>Create your account</h2><p>Register to manage FreshMart operations.</p>
+      <label>Full name<input name="name" type="text" placeholder="Your full name" autocomplete="name" required></label>
+      <label>Email address<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required></label>
+      <button class="primary" type="submit">Create account</button><p id="signupMessage" class="message error"></p>
+    </form>
+    <p class="auth-note">Authorized users only · Secure session access</p>
+  </div>
+</section>
+<div id="appShell" hidden>
+<header><div class="brand"><span class="logo">F</span><div><h1>FreshMart</h1><small>Supermarket Management System · Kigali</small></div></div><div class="header-actions"><span id="signedInUser" class="signed-in-user"></span><button id="logoutButton" class="secondary small" type="button">Log out</button><span class="status"><i></i> System online</span></div></header>
+<main>
+  <section class="welcome"><div><p class="eyebrow">THREE-BRANCH STORE OPERATIONS</p><h2>Supermarket management dashboard</h2><p>Manage point of sale, branch inventory, suppliers, customer loyalty and daily performance.</p></div><label class="branch-label">Active branch<select id="branchSelect"></select></label></section>
+  <section class="stats"><article><span>Today's revenue</span><strong id="revenue">RWF 0</strong><small id="reportBranch">Selected branch</small></article><article><span>Sales today</span><strong id="salesCount">0</strong><small>Completed transactions</small></article><article><span>Products</span><strong id="productCount">0</strong><small>Items in catalog</small></article><article><span>All-branch revenue</span><strong id="allRevenue">RWF 0</strong><small>Combined daily sales</small></article></section>
+  <section class="panel"><div class="panel-head"><div><h3>Point of Sale</h3><p>Record a purchase at the selected branch</p></div></div>
+    <form id="saleForm" class="form-grid sale-grid"><label>Product<select id="saleProduct" required></select></label><label>Quantity<input id="saleQty" type="number" min="1" value="1" required></label><label>Customer (loyalty member)<select id="saleCustomer"><option value="">Walk-in customer</option></select></label><button class="primary" type="submit">Complete sale</button></form><p id="saleMessage" class="message"></p>
+  </section>
+  <section class="panel"><div class="panel-head"><div><h3>Branch inventory</h3><p>Stock is maintained separately for each branch</p></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Sale price</th><th>Cost price</th><th>Branch stock</th><th>Adjust stock</th></tr></thead><tbody id="productsBody"></tbody></table></div></section>
+  <section class="grid-two">
+    <div class="panel"><div class="panel-head"><div><h3>Add product</h3><p>Register a product and opening stock at this branch</p></div></div><form id="productForm" class="stack-form"><input name="name" placeholder="Product name" required><input name="sku" placeholder="Unique SKU" required><input name="price" type="number" min="0" step="0.01" placeholder="Selling price (RWF)" required><input name="cost_price" type="number" min="0" step="0.01" placeholder="Unit cost (RWF)" required><input name="stock" type="number" min="0" placeholder="Opening stock" required><button class="primary" type="submit">Add product</button></form><p id="productMessage" class="message"></p></div>
+    <div class="panel"><div class="panel-head"><div><h3>Customer loyalty</h3><p>Register customers and earn 1 point per RWF 1,000 spent</p></div></div><form id="customerForm" class="stack-form"><input name="name" placeholder="Customer name" required><input name="phone" placeholder="Phone number"><button class="primary" type="submit">Register customer</button></form><div id="customerList" class="data-list"></div><p id="customerMessage" class="message"></p></div>
+  </section>
+  <section class="grid-two">
+    <div class="panel"><div class="panel-head"><div><h3>Supplier management</h3><p>Maintain supplier contacts</p></div></div><form id="supplierForm" class="stack-form"><input name="name" placeholder="Supplier name" required><input name="phone" placeholder="Supplier phone"><button class="primary" type="submit">Add supplier</button></form><div id="supplierList" class="data-list"></div><p id="supplierMessage" class="message"></p></div>
+    <div class="panel"><div class="panel-head"><div><h3>Supplier purchase order</h3><p>Order stock for the selected branch</p></div></div><form id="purchaseForm" class="stack-form"><select name="supplier_id" id="purchaseSupplier" required></select><select name="product_id" id="purchaseProduct" required></select><input name="quantity" type="number" min="1" placeholder="Quantity" required><input name="unit_cost" type="number" min="0" step="0.01" placeholder="Unit cost (RWF)" required><button class="primary" type="submit">Create purchase order</button></form><div id="purchaseList" class="data-list"></div><p id="purchaseMessage" class="message"></p></div>
+  </section>
+  <section class="panel"><div class="panel-head"><div><h3>Daily branch performance</h3><p>Compare today's sales across all three Kigali branches</p></div></div><div class="table-wrap"><table><thead><tr><th>Branch</th><th>Transactions</th><th>Revenue</th></tr></thead><tbody id="branchReportBody"></tbody></table></div></section>
+  <section class="panel"><div class="panel-head"><div><h3>Recent sales</h3><p>Transactions recorded at the selected branch</p></div></div><div id="salesList" class="data-list"></div></section>
+</main>
+<dialog id="receiptDialog" class="receipt-dialog"><div id="receiptContent" class="receipt-content"></div><div class="receipt-actions"><button class="primary" type="button" onclick="printReceipt()">Print receipt</button><button class="secondary" id="closeReceipt" type="button">Close</button></div></dialog>
+<footer>FreshMart Supermarket Management System · Educational DevOps prototype · Kigali, Rwanda</footer>
+</div>
+<script src="app.js"></script>
+</body></html>
